@@ -1,0 +1,38 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import Ornament from './ui/Ornament.astro';
+import { leggenda } from '../data/content';
+---
+<section id="leggenda" class="center">
+  <div class="wrap section-head">
+    <Eyebrow text={leggenda.eyebrow} class="reveal" />
+    <h2 class="h2 lead-statement reveal">{leggenda.h2}</h2>
+    <Ornament class="reveal" />
+  </div>
+  <div class="wrap prose reveal">
+    {leggenda.paragraphs.map(p => (
+      <p set:html={p} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .center { text-align: center; }
+  section { padding: var(--section-pad) 0; position: relative; }
+  .section-head { max-width: 46rem; margin: 0 auto; }
+  .lead-statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+    line-height: 1.14;
+    font-weight: 500;
+  }
+  .prose {
+    max-width: var(--prose);
+    margin: 2.5rem auto 0;
+    color: var(--color-ink-dim);
+    font-size: 1.12rem;
+    text-align: left;
+  }
+  .prose :global(p) { margin: 0 0 1.3rem; }
+  .prose :global(em) { color: var(--color-ink); font-style: italic; }
+</style>

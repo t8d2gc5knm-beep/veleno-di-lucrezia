@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { meta, jsonLd } from '../data/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+const {
+  title = meta.title,
+  description = meta.description,
+  canonical = meta.canonical,
+} = Astro.props;
+
+const ldProduct = JSON.stringify(jsonLd.product);
+const ldOrg     = JSON.stringify(jsonLd.organization);
+---
+<!doctype html>
+<html lang={meta.lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content={meta.ogTitle} />
+  <meta property="og:description" content={meta.ogDescription} />
+  <meta property="og:image"       content={`${meta.canonical}/og-image.png`} />
+  <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content={meta.locale} />
+  <meta property="og:url"         content={canonical} />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={meta.ogTitle} />
+  <meta name="twitter:description" content={meta.ogDescription} />
+  <meta name="twitter:image"       content={`${meta.canonical}/og-image.png`} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Font preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json" set:html={ldProduct} />
+  <script type="application/ld+json" set:html={ldOrg} />
+</head>
+<body>
+  <a href="#main" class="skip-link">Salta al contenuto</a>
+  <div class="noise" aria-hidden="true"></div>
+  <slot />
+</body>
+</html>

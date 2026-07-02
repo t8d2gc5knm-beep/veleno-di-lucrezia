@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Contatti from '../components/Contatti.astro';
+import Footer from '../components/Footer.astro';
+import AgeGate from '../components/AgeGate.astro';
+---
+<BaseLayout
+  title="Contatti — Veleno di Lucrezia"
+  description="Scrivi alla spezieria di Veleno di Lucrezia per ordini, collaborazioni e curiosità. Amaro botanico ferrarese."
+  canonical="https://www.velenodilucrezia.it/contatti"
+>
+  <AgeGate />
+  <Nav />
+  <main id="main">
+    <Contatti />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduced) {
+    ScrollTrigger.batch('.reveal', {
+      onEnter(els) {
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 });
+      },
+      once: true,
+      start: 'top 88%',
+    });
+  } else {
+    document.querySelectorAll<HTMLElement>('.reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+</script>

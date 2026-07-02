@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Cookie Policy — Veleno di Lucrezia"
+  description="Informativa sull'uso dei cookie ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679."
+  canonical="https://www.velenodilucrezia.it/cookie-policy"
+>
+  <header class="legal-nav">
+    <div class="wrap">
+      <a href="/" class="brand">
+        <img src="/assets/veleno-monogram.webp" alt="Veleno di Lucrezia" width="26" height="26" />
+        <span>Veleno di Lucrezia</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="legal-page">
+    <div class="wrap">
+      <p class="eyebrow">Documento legale</p>
+      <h1>Cookie Policy</h1>
+      <p class="updated">Ultimo aggiornamento: luglio 2026</p>
+
+      <section>
+        <h2>1. Cosa sono i cookie</h2>
+        <p>
+          I cookie sono piccoli file di testo salvati dal browser sul tuo dispositivo
+          quando visiti un sito web. Vengono riletti ad ogni visita successiva per
+          consentire alcune funzionalità o raccogliere statistiche.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Cookie utilizzati da questo sito</h2>
+        <p>Questo sito utilizza esclusivamente cookie tecnici:</p>
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>Tipo</th><th>Scopo</th><th>Durata</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>vdl_age_ok</code></td>
+              <td>sessionStorage (tecnico)</td>
+              <td>Memorizza la verifica dell'età (18+) per evitare di riproporre l'age-gate ad ogni caricamento di pagina</td>
+              <td>Fine sessione browser</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Non sono presenti cookie di profilazione, cookie di terze parti, cookie
+          pubblicitari né sistemi di analisi del comportamento degli utenti.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Come disabilitare i cookie</h2>
+        <p>
+          Puoi configurare il tuo browser per bloccare o eliminare tutti i cookie.
+          La disabilitazione dei cookie tecnici potrebbe compromettere alcune
+          funzionalità del sito. Per istruzioni specifiche consulta la guida del
+          browser che utilizzi.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Contatti</h2>
+        <p>
+          Per qualsiasi domanda relativa a questa Cookie Policy, scrivi a
+          <a href="mailto:velenodilucrezia@gmail.com">velenodilucrezia@gmail.com</a>
+          oppure consulta la <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </section>
+
+      <p class="back"><a href="/">&larr; Torna al sito</a></p>
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <div class="wrap">
+      <p>Veleno di Lucrezia · Amaro botanico · Ferrara</p>
+      <p class="disc">Bevi responsabilmente · 18+</p>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .legal-nav {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+  .brand img { height: 26px; width: auto; }
+  .legal-page { padding: 5rem 0 6rem; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    opacity: .85;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 500;
+    margin: .5rem 0 .5rem;
+    line-height: 1.05;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 2.5rem 0 .75rem;
+  }
+  p { color: var(--color-ink-dim); font-size: 1.05rem; line-height: 1.7; max-width: var(--prose); margin: 0 0 1rem; }
+  a { color: var(--color-accent); border-bottom: 1px solid rgba(78,138,99,.3); }
+  section { border-top: 1px solid var(--color-line); padding-top: 1rem; margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .9rem; }
+  th, td { padding: .7rem 1rem; border: 1px solid var(--color-line); text-align: left; }
+  th { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-dim); }
+  td { color: var(--color-ink-dim); }
+  code { font-family: var(--font-mono); font-size: .85em; color: var(--color-accent); }
+  .updated {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+    margin-bottom: 3rem;
+  }
+  .back { margin-top: 4rem; }
+  .legal-footer {
+    border-top: 1px solid var(--color-line);
+    padding: 2rem 0;
+    text-align: center;
+  }
+  .legal-footer p { color: var(--color-ink-dim); font-size: .85rem; margin: 0 auto .3rem; }
+  .disc {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    opacity: .8;
+  }
+</style>

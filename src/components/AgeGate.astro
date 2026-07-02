@@ -1,0 +1,156 @@
+---
+import { ageGate } from '../data/content';
+---
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-label="Verifica età">
+  <div class="age-gate__box">
+    <div class="age-gate__ornament" aria-hidden="true">✦</div>
+    <p class="age-gate__brand">Veleno di Lucrezia</p>
+    <h2 class="age-gate__question">{ageGate.question}</h2>
+    <p class="age-gate__disclaimer">{ageGate.disclaimer}</p>
+    <div class="age-gate__btns">
+      <button id="ageYes" class="btn btn--yes" type="button">{ageGate.yes}</button>
+      <button id="ageNo"  class="btn btn--no"  type="button">{ageGate.no}</button>
+    </div>
+    <p class="age-gate__privacy">
+      {ageGate.privacyText} <a href="/privacy">{ageGate.privacyLink}</a>.
+    </p>
+  </div>
+</div>
+
+<style>
+  .age-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .age-gate.hidden { display: none; }
+  .age-gate__box {
+    max-width: 28rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .age-gate__ornament {
+    color: var(--color-accent);
+    opacity: .5;
+    font-size: 1.4rem;
+  }
+  .age-gate__brand {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: .04em;
+    margin: 0;
+    color: var(--color-ink-dim);
+  }
+  .age-gate__question {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .age-gate__disclaimer {
+    font-size: .85rem;
+    color: var(--color-ink-dim);
+    max-width: 22rem;
+    margin: 0;
+  }
+  .age-gate__btns {
+    display: flex;
+    gap: 1rem;
+    margin-top: .5rem;
+  }
+  .btn {
+    padding: .75rem 2rem;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 500;
+    border: 1px solid;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    min-height: 44px;
+    min-width: 100px;
+  }
+  .btn--yes {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border-color: var(--color-accent);
+  }
+  .btn--yes:hover {
+    background: var(--color-accent-2);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px var(--color-glow);
+  }
+  .btn--no {
+    background: transparent;
+    color: var(--color-ink-dim);
+    border-color: var(--color-line);
+  }
+  .btn--no:hover { color: var(--color-ink); background: rgba(255,255,255,.04); }
+  .age-gate__privacy {
+    font-size: .75rem;
+    color: var(--color-ink-dim);
+    margin: 0;
+  }
+  .age-gate__privacy a { color: var(--color-accent); border-bottom: 1px solid rgba(78,138,99,.3); }
+</style>
+
+<script>
+  const gate = document.getElementById('ageGate')!;
+  const yesBtn = document.getElementById('ageYes')!;
+  const noBtn  = document.getElementById('ageNo')!;
+
+  const KEY = 'vdl_age_ok';
+
+  function hide() {
+    gate.classList.add('hidden');
+    gate.setAttribute('aria-hidden', 'true');
+    // Ripristina lo scroll
+    document.body.style.overflow = '';
+  }
+
+  function show() {
+    gate.classList.remove('hidden');
+    gate.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+    // Focus sul pulsante "Sì"
+    (yesBtn as HTMLButtonElement).focus();
+  }
+
+  // Controlla localStorage
+  if (sessionStorage.getItem(KEY) === '1') {
+    hide();
+  } else {
+    show();
+  }
+
+  yesBtn.addEventListener('click', () => {
+    sessionStorage.setItem(KEY, '1');
+    hide();
+  });
+
+  noBtn.addEventListener('click', () => {
+    // Rimanda a una pagina neutra
+    window.location.href = 'https://www.bevitoriresponsabili.it';
+  });
+
+  // Trap focus all'interno del dialog
+  gate.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusable = gate.querySelectorAll<HTMLElement>('button, a[href]');
+    const first = focusable[0];
+    const last  = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+    }
+  });
+</script>

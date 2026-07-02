@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Leggenda from '../components/Leggenda.astro';
+import Botaniche from '../components/Botaniche.astro';
+import ProfiloGustativo from '../components/ProfiloGustativo.astro';
+import Rituale from '../components/Rituale.astro';
+import Bottiglia from '../components/Bottiglia.astro';
+import Footer from '../components/Footer.astro';
+import AgeGate from '../components/AgeGate.astro';
+---
+<BaseLayout>
+  <AgeGate />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Leggenda />
+    <Botaniche />
+    <ProfiloGustativo />
+    <Rituale />
+    <Bottiglia />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduced) {
+    const lenis = new Lenis({ lerp: 0.075, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Anchor nav: calcola posizione assoluta e passa numero a lenis.scrollTo
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const el = document.querySelector(href);
+        if (!el) return;
+        e.preventDefault();
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90);
+        lenis.scrollTo(top);
+      });
+    });
+
+    ScrollTrigger.batch('.reveal', {
+      onEnter(els) {
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 });
+      },
+      once: true,
+      start: 'top 88%',
+    });
+
+    document.querySelectorAll<HTMLElement>('.p-up').forEach(el => {
+      gsap.to(el, { y: '-6%', ease: 'none',
+        scrollTrigger: { trigger: el, scrub: 1.2, start: 'top bottom', end: 'bottom top' } });
+    });
+    document.querySelectorAll<HTMLElement>('.p-down').forEach(el => {
+      gsap.to(el, { y: '6%', ease: 'none',
+        scrollTrigger: { trigger: el, scrub: 1.2, start: 'top bottom', end: 'bottom top' } });
+    });
+  } else {
+    document.querySelectorAll<HTMLElement>('.reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+</script>

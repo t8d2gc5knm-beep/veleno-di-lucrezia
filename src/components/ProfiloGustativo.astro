@@ -1,0 +1,94 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import Ornament from './ui/Ornament.astro';
+import { profilo } from '../data/content';
+---
+<section id="profilo" class="center">
+  <div class="profilo__bg" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1400&q=80&auto=format&fit=crop"
+      alt=""
+      loading="lazy"
+      class="profilo__bg-img"
+    />
+    <div class="profilo__bg-overlay"></div>
+  </div>
+  <div class="wrap section-head">
+    <Eyebrow text={profilo.eyebrow} class="reveal" />
+    <h2 class="h2 reveal">{profilo.h2}</h2>
+    <Ornament class="reveal" />
+  </div>
+
+  <div class="wrap atti">
+    {profilo.atti.map((atto, i) => (
+      <article class="atto reveal" style={`transition-delay:${i * 0.12}s`}>
+        <div class="atto__n" aria-hidden="true">{atto.numero}</div>
+        <h3 class="atto__t">{atto.titolo}</h3>
+        <p class="atto__d">{atto.desc}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { padding: var(--section-pad) 0; position: relative; overflow: hidden; }
+
+  /* Sfondo immagine */
+  .profilo__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .profilo__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(.42) saturate(.8);
+  }
+  .profilo__bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(11,10,9,.55) 0%, rgba(11,10,9,.2) 50%, rgba(11,10,9,.7) 100%);
+  }
+  .center { text-align: center; }
+  .section-head { max-width: 46rem; margin: 0 auto; position: relative; z-index: 1; }
+  .atti {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 62rem;
+    margin: 4.5rem auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  .atto {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    padding: 2.4rem;
+    text-align: left;
+    transition: border-color .4s ease, box-shadow .4s ease;
+    cursor: default;
+  }
+  .atto:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 8px 40px var(--color-glow);
+  }
+  .atto__n {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .atto__t {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: .6rem 0 .5rem;
+  }
+  .atto__d { color: var(--color-ink-dim); font-size: 1rem; margin: 0; }
+
+  @media (max-width: 860px) { .atti { grid-template-columns: 1fr; } }
+</style>

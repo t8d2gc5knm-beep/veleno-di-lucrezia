@@ -1,0 +1,149 @@
+---
+import { footer } from '../data/content';
+---
+<footer class="footer" id="contatti">
+  <div class="footer__row">
+
+    <!-- Link sinistra -->
+    <div class="footer__side">
+      <nav class="footer__links" aria-label="Link footer">
+        {footer.links.map(l => (
+          <a href={l.href}>{l.label}</a>
+        ))}
+      </nav>
+      <p class="footer__disc">{footer.disclaimer}</p>
+    </div>
+
+    <!-- Wordmark centrale -->
+    <div class="footer__word" aria-hidden="true">Veleno di<br />Lucrezia</div>
+
+    <!-- Mappa Ferrara destra -->
+    <div class="footer__map">
+      <a
+        href="https://www.google.com/maps/place/Ferrara,+Province+of+Ferrara/@44.8354897,11.5820668,14z"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer__map-link"
+        aria-label="Apri Ferrara su Google Maps"
+      >
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22858.69!2d11.5820668!3d44.8354897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477ead5d0e2c7fbb%3A0x4f9a09041dbdf4de!2sFerrara%2C%20Province%20of%20Ferrara!5e0!3m2!1sit!2sit!4v1"
+          width="100%"
+          height="100%"
+          style="border:0; pointer-events:none;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ferrara su Google Maps"
+          aria-hidden="true"
+        ></iframe>
+        <div class="footer__map-overlay">
+          <span class="footer__map-label">Ferrara, Italia →</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 6rem 0 3rem;
+    border-top: 1px solid var(--color-line);
+    position: relative;
+    overflow: hidden;
+  }
+  .footer__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 4rem;
+  }
+  .footer__word {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 6vw, 6rem);
+    line-height: .85;
+    letter-spacing: -.02em;
+    color: rgba(237,229,215,.07);
+    user-select: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Mappa */
+  .footer__map {
+    width: 100%;
+    height: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    justify-self: end;
+  }
+  .footer__map-link {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  /* Filtro dark: inverte colori → aspetto scuro coerente con la palette */
+  .footer__map iframe {
+    filter: invert(92%) hue-rotate(180deg) saturate(0.55) brightness(0.85);
+    transition: filter .4s ease;
+  }
+  .footer__map-link:hover iframe {
+    filter: invert(92%) hue-rotate(180deg) saturate(0.75) brightness(0.95);
+  }
+  .footer__map-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(to top, rgba(11,10,9,.65) 0%, transparent 40%);
+    transition: background .3s;
+    pointer-events: none;
+  }
+  .footer__map-link:hover .footer__map-overlay {
+    background: linear-gradient(to top, rgba(11,10,9,.8) 0%, rgba(11,10,9,.15) 55%);
+  }
+  .footer__map-label {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .footer__side {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    color: var(--color-ink-dim);
+  }
+  .footer__links a { min-height: 44px; display: flex; align-items: center; justify-content: flex-start; }
+  .footer__links a:hover { color: var(--color-ink); }
+  .footer__legal { font-size: .78rem; color: var(--color-ink-dim); margin: 0; }
+  .footer__disc {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    opacity: .8;
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .footer__row { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    .footer__side { text-align: left; }
+    .footer__links a { justify-content: flex-start; }
+    .footer__map { width: 100%; justify-self: stretch; }
+  }
+</style>

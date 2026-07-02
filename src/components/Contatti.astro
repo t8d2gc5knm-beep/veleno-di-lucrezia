@@ -1,0 +1,284 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import Ornament from './ui/Ornament.astro';
+import { contatti } from '../data/content';
+const { form: f } = contatti;
+---
+<section id="contatti" class="center">
+  <div class="wrap section-head">
+    <Eyebrow text={contatti.eyebrow} class="reveal" />
+    <h2 class="h2 reveal">{contatti.h2}</h2>
+    <Ornament class="reveal" />
+  </div>
+
+  <div class="wrap contact reveal">
+    <p class="intro">{contatti.intro}</p>
+    <a href={`mailto:${contatti.email}`} class="contact__mail">{contatti.email}</a>
+
+    <!-- Netlify Forms -->
+    <form
+      class="form"
+      id="form"
+      name="contatti"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      novalidate
+      aria-label="Modulo di contatto"
+    >
+      <!-- Honeypot anti-spam -->
+      <input type="hidden" name="form-name" value="contatti" />
+      <p class="hidden" aria-hidden="true">
+        <label>Non compilare: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="field">
+        <label for="nome">{f.fields.nome.label}</label>
+        <input
+          id="nome" name="nome" type="text"
+          placeholder={f.fields.nome.placeholder}
+          required autocomplete="name"
+          aria-required="true"
+          aria-describedby="nome-error"
+        />
+        <span class="field__error" id="nome-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">{f.fields.email.label}</label>
+        <input
+          id="email" name="email" type="email"
+          placeholder={f.fields.email.placeholder}
+          required autocomplete="email"
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span class="field__error" id="email-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="messaggio">{f.fields.messaggio.label}</label>
+        <textarea
+          id="messaggio" name="messaggio"
+          placeholder={f.fields.messaggio.placeholder}
+          required
+          aria-required="true"
+          aria-describedby="messaggio-error"
+        ></textarea>
+        <span class="field__error" id="messaggio-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="privacy" name="privacy" required aria-required="true" />
+        <span>
+          {f.consentText} <a href="/privacy">{f.consentLink}</a>.
+        </span>
+      </label>
+
+      <button type="submit" class="btn">{f.submit}</button>
+
+      <p class="form__msg form__msg--success" id="formSuccess" role="status" aria-live="polite" hidden>
+        {f.success}
+      </p>
+      <p class="form__msg form__msg--error" id="formError" role="alert" aria-live="assertive" hidden>
+        {f.error}
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  section { padding: var(--section-pad) 0; position: relative; }
+  .center { text-align: center; }
+  .section-head { max-width: 46rem; margin: 0 auto; }
+  .intro { color: var(--color-ink-dim); }
+  .contact { max-width: 40rem; margin: 3rem auto 0; }
+  .contact__mail {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    border-bottom: 1px solid rgba(78,138,99,.35);
+  }
+  .form {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: left;
+  }
+  .hidden { display: none !important; }
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+    margin-bottom: .5rem;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: .9rem 1rem;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color .3s;
+  }
+  .field input:focus,
+  .field textarea:focus { outline: none; border-color: var(--color-accent); }
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] { border-color: #c0392b; }
+  .field textarea { min-height: 130px; resize: vertical; }
+  .field__error {
+    font-size: .78rem;
+    color: #e74c3c;
+    margin-top: .3rem;
+    min-height: 1em;
+  }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-size: .82rem;
+    color: var(--color-ink-dim);
+    cursor: pointer;
+  }
+  .consent input { margin-top: .2rem; min-width: 16px; min-height: 16px; }
+  .consent a { color: var(--color-accent); border-bottom: 1px solid rgba(78,138,99,.3); }
+  .btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border: 1px solid var(--color-accent);
+    transition: transform .3s, background .3s, box-shadow .3s;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .btn:hover {
+    background: var(--color-accent-2);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px var(--color-glow);
+  }
+  .btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .form__msg {
+    padding: 1rem;
+    border-radius: 12px;
+    font-size: .95rem;
+  }
+  .form__msg--success {
+    background: rgba(78,138,99,.12);
+    border: 1px solid var(--color-accent);
+    color: var(--color-ink);
+  }
+  .form__msg--error {
+    background: rgba(192,57,43,.12);
+    border: 1px solid #c0392b;
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  const form = document.getElementById('form') as HTMLFormElement | null;
+  const successEl = document.getElementById('formSuccess') as HTMLElement | null;
+  const errorEl = document.getElementById('formError') as HTMLElement | null;
+
+  if (form) {
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      clearErrors();
+
+      if (!validateForm()) return;
+
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        });
+
+        if (res.ok) {
+          form.reset();
+          if (successEl) successEl.hidden = false;
+          if (errorEl)   errorEl.hidden = true;
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        if (errorEl)   errorEl.hidden = false;
+        if (successEl) successEl.hidden = true;
+        if (btn)       btn.disabled = false;
+      }
+    });
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field__error').forEach(el => (el.textContent = ''));
+    document.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  }
+
+  function validateForm(): boolean {
+    if (!form) return false;
+    let valid = true;
+
+    const nome = form.querySelector<HTMLInputElement>('#nome');
+    if (nome && !nome.value.trim()) {
+      setError(nome, 'nome-error', 'Il nome è obbligatorio.');
+      valid = false;
+    }
+
+    const email = form.querySelector<HTMLInputElement>('#email');
+    if (email) {
+      if (!email.value.trim()) {
+        setError(email, 'email-error', 'L\'email è obbligatoria.');
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        setError(email, 'email-error', 'Inserisci un\'email valida.');
+        valid = false;
+      }
+    }
+
+    const msg = form.querySelector<HTMLTextAreaElement>('#messaggio');
+    if (msg && !msg.value.trim()) {
+      setError(msg, 'messaggio-error', 'Il messaggio è obbligatorio.');
+      valid = false;
+    }
+
+    const privacy = form.querySelector<HTMLInputElement>('#privacy');
+    if (privacy && !privacy.checked) {
+      privacy.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  function setError(el: HTMLElement, errorId: string, msg: string) {
+    el.setAttribute('aria-invalid', 'true');
+    const errEl = document.getElementById(errorId);
+    if (errEl) errEl.textContent = msg;
+  }
+</script>

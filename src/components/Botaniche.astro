@@ -1,0 +1,131 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import Ornament from './ui/Ornament.astro';
+import { botaniche } from '../data/content';
+---
+<section id="botaniche" class="bg-soft">
+  <div class="wrap section-head center">
+    <Eyebrow text={botaniche.eyebrow} class="reveal" />
+    <h2 class="h2 reveal" set:html={botaniche.h2} />
+    <Ornament class="reveal" />
+  </div>
+
+  <div class="wrap grid-2">
+    {botaniche.cards.map((card, i) => {
+      const isEven = i % 2 === 1;
+      const delay = i * 0.08;
+      return (
+        <div class={isEven ? 'p-up offset' : 'p-down'}>
+          <article
+            class="card reveal"
+            style={`transition-delay:${delay}s`}
+          >
+          <img src={card.img} alt={card.imgAlt} class="card__bg" loading="lazy" aria-hidden="true" />
+          <div class="card__content">
+            <span class="card__notes">{card.notes}</span>
+            <h3 class="card__name" set:html={card.name.replace('\n', '<br />')} />
+            <p class="card__body">{card.body}</p>
+            <div class="card__rule" aria-hidden="true" />
+          </div>
+          </article>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .bg-soft { background: var(--color-bg-soft); }
+  section { padding: var(--section-pad) 0; position: relative; }
+  .center { text-align: center; }
+  .section-head { max-width: 46rem; margin: 0 auto; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 60rem;
+    margin: 4rem auto 0;
+  }
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    transition: border-color .4s ease, box-shadow .4s ease, transform .4s ease;
+  }
+  .card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 8px 40px var(--color-glow);
+    transform: translateY(-4px);
+  }
+
+  /* Immagine di sfondo — appare al hover */
+  .card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .5s ease, transform .6s ease;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+  .card:hover .card__bg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Overlay scuro sopra l'immagine per leggibilità testo */
+  .card__content {
+    position: relative;
+    z-index: 1;
+    padding: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    background: transparent;
+    transition: background .4s ease;
+  }
+  .card:hover .card__content {
+    background: linear-gradient(135deg, rgba(11,10,9,.82) 0%, rgba(11,10,9,.55) 100%);
+  }
+
+  .card__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.9rem;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .card__notes {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .7;
+  }
+  .card__body {
+    font-size: 1rem;
+    color: var(--color-ink-dim);
+    margin-top: auto;
+  }
+  .card__rule {
+    height: 1px;
+    background: var(--color-line);
+    margin-top: .5rem;
+  }
+
+  @media (min-width: 768px) { .offset { margin-top: 4.5rem; } }
+
+  @media (max-width: 860px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .offset { margin-top: 0; }
+  }
+</style>

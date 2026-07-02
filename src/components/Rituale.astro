@@ -1,0 +1,170 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import Ornament from './ui/Ornament.astro';
+import { rituale } from '../data/content';
+---
+<section id="rituale" class="bg-soft center">
+  <div class="wrap section-head">
+    <Eyebrow text={rituale.eyebrow} class="reveal" />
+    <h2 class="h2 reveal">{rituale.h2}</h2>
+    <Ornament class="reveal" />
+  </div>
+
+  <div class="wrap rituali">
+    {rituale.cards.map((card, i) => (
+      <div class="ritual-wrap reveal" style={`transition-delay:${i * 0.12}s`}>
+      <article class="ritual">
+
+        <!-- Immagine con badge sovrapposto -->
+        <div class="ritual__img-wrap">
+          <img
+            src={card.img}
+            alt={card.imgAlt}
+            width="600"
+            height="360"
+            loading="lazy"
+            class="ritual__img"
+          />
+          <div class="ritual__img-overlay" aria-hidden="true"></div>
+          <span class="ritual__badge">{card.badge}</span>
+        </div>
+
+        <!-- Testo -->
+        <div class="ritual__body">
+          <h3 class="ritual__t">{card.titolo}</h3>
+          <p class="ritual__d">{card.desc}</p>
+        </div>
+
+      </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .bg-soft { background: var(--color-bg-soft); }
+  section { padding: var(--section-pad) 0; position: relative; overflow: visible; }
+  .center { text-align: center; }
+  .section-head { max-width: 46rem; margin: 0 auto; }
+
+  .rituali {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 62rem;
+    margin: 4.5rem auto 0;
+    overflow: visible;
+    grid-auto-rows: 480px;
+  }
+
+  /* Wrapper gestisce la rivelazione GSAP — separa transform reveal da hover */
+  .ritual-wrap {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ritual {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+    transition: transform .5s cubic-bezier(.22,1,.36,1),
+                border-color .4s ease,
+                box-shadow .4s ease,
+                opacity .4s ease,
+                filter .4s ease;
+    will-change: transform, opacity, filter;
+  }
+
+  /* Zoom radicale al hover — GSAP non tocca più .ritual quindi il transform CSS funziona */
+  .ritual:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 30px 70px var(--color-glow);
+    transform: scale(1.1);
+    z-index: 3;
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+    position: relative;
+  }
+
+  .rituali:has(.ritual:hover) .ritual:not(:hover) {
+    transform: scale(0.76);
+    opacity: 0.18;
+    border-color: transparent;
+    box-shadow: none;
+    filter: brightness(0.2) saturate(0.2);
+  }
+
+  /* Immagine */
+  .ritual__img-wrap {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+  }
+  .ritual__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+    filter: brightness(.9);
+  }
+  .ritual:hover .ritual__img {
+    transform: scale(1.05);
+  }
+  .ritual__img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 45%, rgba(23,19,15,.85) 100%);
+  }
+
+  /* Badge sovrapposto sull'immagine */
+  .ritual__badge {
+    position: absolute;
+    bottom: 1.1rem;
+    left: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background: rgba(11,10,9,.65);
+    border: 1px solid rgba(78,138,99,.45);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Corpo testo */
+  .ritual__body {
+    padding: 1.4rem 1.8rem 2rem;
+    flex: 1;
+  }
+  .ritual__t {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 0 0 .5rem;
+  }
+  .ritual__d {
+    color: var(--color-ink-dim);
+    font-size: .98rem;
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .rituali { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .ritual-wrap { height: auto; }
+    .ritual { height: auto; }
+    .ritual__img-wrap { height: 240px; }
+  }
+</style>

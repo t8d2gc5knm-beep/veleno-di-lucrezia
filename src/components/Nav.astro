@@ -1,0 +1,180 @@
+---
+import { nav } from '../data/content';
+---
+<nav class="nav" id="nav" aria-label="Navigazione principale">
+  <div class="wrap nav__row">
+    <a href={nav.brandHref} class="brand">
+      <img src="/assets/veleno-monogram.webp" alt="" aria-hidden="true" width="26" height="26" />
+      <span>{nav.brand}</span>
+    </a>
+
+    <div class="nav__links" role="list">
+      {nav.links.map(l => (
+        <a href={l.href} class="nav__link" role="listitem">{l.label}</a>
+      ))}
+    </div>
+
+    <a href={nav.cta.href} class="btn nav__cta">{nav.cta.label}</a>
+
+    <button class="burger" id="burger" aria-label="Apri menu" aria-expanded="false" aria-controls="navMobile">
+      <span aria-hidden="true">☰</span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" id="navMobile" aria-hidden="true">
+    {nav.links.map(l => (
+      <a href={l.href} class="nav__mobile-link">{l.label}</a>
+    ))}
+    <a href={nav.cta.href} class="btn" style="margin-top:.5rem">{nav.cta.label}</a>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.75rem 0;
+    transition: padding .45s ease, background .45s ease, border-color .45s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.shrink {
+    padding: .85rem 0;
+    background: rgba(11,10,9,.78);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: .02em;
+  }
+  .brand img { height: 26px; width: auto; }
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav__link {
+    font-size: .82rem;
+    color: var(--color-ink);
+    transition: color .3s;
+  }
+  .nav__link:hover,
+  .nav__link[aria-current="true"] { color: var(--color-accent); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border: 1px solid var(--color-accent);
+    transition: transform .3s, background .3s, box-shadow .3s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: var(--color-accent-2);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px var(--color-glow);
+  }
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: .25rem;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav__mobile {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: rgba(11,10,9,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+    padding: 1.2rem 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .nav__mobile.open {
+    display: flex;
+  }
+  .nav__mobile-link {
+    color: var(--color-ink-dim);
+    font-size: 1rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nav__mobile-link:hover { color: var(--color-ink); }
+
+  @media (max-width: 860px) {
+    .nav__links, .nav__cta { display: none; }
+    .burger { display: flex; }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const burger = document.getElementById('burger')!;
+  const navMobile = document.getElementById('navMobile')!;
+
+  // Nav shrink
+  function onScrollNav() {
+    nav.classList.toggle('shrink', window.scrollY > 40);
+  }
+  onScrollNav();
+  window.addEventListener('scroll', onScrollNav, { passive: true });
+
+  // Mobile menu toggle
+  burger.addEventListener('click', () => {
+    const open = navMobile.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navMobile.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+
+  // Close on link click
+  navMobile.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navMobile.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      navMobile.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  // Active section highlight
+  const sections = document.querySelectorAll<HTMLElement>('section[id]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('.nav__link');
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => {
+          const active = l.getAttribute('href') === `#${e.target.id}`;
+          l.setAttribute('aria-current', active ? 'true' : 'false');
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => io.observe(s));
+</script>

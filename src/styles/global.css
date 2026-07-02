@@ -1,0 +1,187 @@
+/* Font Google — deve stare prima di @import tailwindcss */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap");
+
+@import "tailwindcss";
+
+/* ===================================================================
+   DESIGN TOKENS — PROVVISORI ⚠
+   Palette: verde botanico "veleno" — accent NON verificato col cliente.
+   Per aggiornare i colori reali: modifica SOLO questo blocco @theme.
+   Mai HEX hardcodati nei componenti.
+=================================================================== */
+@theme {
+  --color-bg:         #0B0A09;
+  --color-bg-soft:    #110F0D;
+  --color-card:       #17130F;
+  --color-ink:        #EDE5D7;
+  --color-ink-dim:    #9A8C7C;
+  --color-line:       #2B2620;
+  --color-accent:     #4E8A63;   /* ⚠ PLACEHOLDER — verde botanico proposto */
+  --color-accent-2:   #5FA075;   /* hover */
+  --color-accent-ink: #0B0A09;
+  --color-glow:       rgba(78, 138, 99, 0.28);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --max-content:  1200px;
+  --prose:        680px;
+  --section-pad:  clamp(6rem, 12vh, 11rem);
+}
+
+/* ===================================================================
+   BASE
+=================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===================================================================
+   LAYOUT
+=================================================================== */
+.wrap {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===================================================================
+   TIPOGRAFIA UTILITÀ
+=================================================================== */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+.ornament {
+  color: var(--color-accent);
+  opacity: 0.5;
+  font-size: 1rem;
+  margin: 1.5rem 0;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 1.08;
+  margin: 0.6rem 0 0;
+}
+
+/* ===================================================================
+   NOISE OVERLAY
+=================================================================== */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===================================================================
+   SKIP LINK (accessibilità)
+=================================================================== */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  z-index: 200;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ===================================================================
+   FOCUS VISIBILE
+=================================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===================================================================
+   REVEAL ON SCROLL (gestito da GSAP in produzione)
+=================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===================================================================
+   FLOAT HERO (CSS — non GSAP)
+=================================================================== */
+@keyframes veleno-float-l {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-22px) rotate(1.5deg); }
+}
+@keyframes veleno-float-r {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(22px) rotate(-1.5deg); }
+}
+
+/* ===================================================================
+   PARALLAX OFFSET CLASSES
+=================================================================== */
+.p-up   { transform: translateY(var(--pu, 0)); }
+.p-down { transform: translateY(var(--pd, 0)); }
+
+/* ===================================================================
+   PREFERS-REDUCED-MOTION
+=================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .p-up, .p-down { transform: none !important; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

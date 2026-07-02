@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Pagina non trovata — Veleno di Lucrezia" description="La pagina che cerchi non esiste.">
+  <main style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 2rem; gap:1.5rem;">
+    <p style="font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--color-accent);">404</p>
+    <h1 style="font-family:var(--font-display); font-size:clamp(2.5rem,8vw,5rem); font-weight:600; margin:0;">Questa pagina non esiste</h1>
+    <p style="color:var(--color-ink-dim); max-width:32rem;">Forse il veleno ha già fatto effetto. Torna alla spezieria.</p>
+    <a href="/" style="margin-top:1rem; display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1.6rem; border-radius:999px; border:1px solid var(--color-line); font-size:.85rem; transition:border-color .3s;">
+      ← Torna alla home
+    </a>
+  </main>
+</BaseLayout>

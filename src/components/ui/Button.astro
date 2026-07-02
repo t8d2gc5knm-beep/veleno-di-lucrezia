@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string;
+  ghost?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  disabled?: boolean;
+}
+const { href, ghost = false, type = 'button', class: className = '', disabled } = Astro.props;
+
+const base = 'inline-flex items-center gap-2 px-[1.4rem] py-[0.7rem] rounded-full text-[0.82rem] font-medium border transition-[transform,background,box-shadow] duration-300 cursor-pointer';
+const filled = 'bg-[--color-accent] text-[--color-accent-ink] border-[--color-accent] hover:-translate-y-px hover:bg-[--color-accent-2] hover:shadow-[0_10px_30px_var(--color-glow)]';
+const ghostCls = 'bg-transparent text-[--color-ink] border-[--color-line] hover:bg-white/[0.04]';
+const cls = `${base} ${ghost ? ghostCls : filled} ${className}`;
+---
+{href
+  ? <a href={href} class={cls}><slot /></a>
+  : <button type={type} class={cls} disabled={disabled}><slot /></button>
+}

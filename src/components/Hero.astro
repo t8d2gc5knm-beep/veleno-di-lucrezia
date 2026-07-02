@@ -1,0 +1,204 @@
+---
+import { hero } from '../data/content';
+---
+<section class="hero" id="hero">
+  <!-- Video background -->
+  <div class="hero__bg" aria-hidden="true">
+    <video
+      autoplay muted loop playsinline
+      poster="/assets/hero-poster.jpg"
+      preload="metadata"
+      aria-label={hero.videoAlt}
+    >
+      <source src="/assets/hero-animation.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Float images (decorative, aria-hidden) -->
+  <img
+    class="float float--l"
+    src="/assets/castello-ferrara.webp"
+    alt=""
+    aria-hidden="true"
+    width="620"
+    loading="eager"
+  />
+  <img
+    class="float float--r"
+    src="/assets/farmacia-navarra.webp"
+    alt=""
+    aria-hidden="true"
+    width="560"
+    loading="eager"
+  />
+
+  <div class="wrap hero__inner">
+    <div class="reveal">
+      <h1>
+        {hero.h1}
+        <span class="sub">{hero.subtitle}</span>
+      </h1>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <p class="hero__lead">{hero.lead}</p>
+      <p class="hero__botanicals">{hero.botanicals}</p>
+    </div>
+    <div class="reveal hero__cta" style="transition-delay:.3s">
+      <a href={hero.cta.href} class="btn btn--ghost">{hero.cta.label}</a>
+    </div>
+  </div>
+
+  <div class="scrollcue" aria-hidden="true">{hero.scrollCue}</div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 9rem 0 5rem;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero__bg video,
+  .hero__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .55;
+  }
+  .hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11,10,9,.55) 0%,
+      rgba(11,10,9,.35) 45%,
+      var(--color-bg) 100%
+    );
+  }
+  .float {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    opacity: .45;
+    filter: grayscale(.3);
+  }
+  .float--l {
+    left: -6%; top: -8%;
+    width: min(42vw, 620px);
+    animation: veleno-float-l 15s ease-in-out infinite;
+  }
+  .float--r {
+    right: -6%; bottom: -6%;
+    width: min(38vw, 560px);
+    animation: veleno-float-r 17s ease-in-out infinite;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 3;
+    max-width: 60rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 1.02;
+    margin: 0 0 .4rem;
+    letter-spacing: .01em;
+    text-shadow: 0 0 40px var(--color-glow);
+  }
+  .sub {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 4vw, 2.6rem);
+    color: var(--color-accent);
+    text-shadow: none;
+    margin-top: .3rem;
+  }
+  .hero__lead {
+    max-width: 34rem;
+    margin: 1.6rem auto 0;
+    color: rgba(237,229,215,.85);
+    font-size: 1.05rem;
+  }
+  .hero__botanicals {
+    margin: 1.4rem auto 0;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+  }
+  .hero__cta { margin-top: 2.6rem; display: inline-flex; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border: 1px solid var(--color-accent);
+    transition: transform .3s, background .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--color-accent-2);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px var(--color-glow);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line);
+  }
+  .btn--ghost:hover {
+    background: rgba(255,255,255,.04);
+    box-shadow: none;
+  }
+  .hero__meta {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(237,229,215,.4);
+  }
+  .bar { width: 1px; height: 12px; background: rgba(237,229,215,.25); }
+  .scrollcue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+  }
+
+  /* Reduced motion: hide video, keep poster */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bg video { display: none; }
+    .float { animation: none; }
+  }
+</style>
+
